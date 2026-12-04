@@ -307,18 +307,120 @@ h1{font-size:1.6rem;letter-spacing:-.02em;}h2{font-size:1.25rem;}h3{font-size:1r
 .btn-add-reseau svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;}
 
 /* ── RESPONSIVE ── */
-@media(max-width:768px){
-  .view{padding:20px 16px 60px;}
-  .form-row,.fiche-row{flex-direction:column;}
-  .form-group.small,.fiche-group.small{flex:1;}
-  .status-bar{gap:8px;}
-  .status-counter{min-width:90px;padding:12px 14px;}
-  .fiche-topbar-row{flex-direction:column;align-items:flex-start;}
-  .fiche-status-wrap{align-items:flex-start;}
-  .progress-step-label{font-size:.52rem;}
-  .stats-cloture-panel{flex-direction:column;}
-  .stat-block{border-right:none;border-bottom:1px solid var(--border);padding:12px 0;}
-  .stat-block:last-child{border-bottom:none;}
-  .call-row{flex-direction:column;align-items:flex-start;}
-  .call-row-right{align-items:flex-start;}
+
+
+/* Tablette & mobile */
+@media (max-width: 768px) {
+  .view { padding: 16px 14px 48px; min-height: auto; }
+
+  /* ── En-tête : titre en haut, bouton d'ajout pleine largeur dessous ── */
+  .view-header {
+    flex-wrap: wrap;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 12px;
+  }
+  .header-left {
+    flex: 1 1 100%;
+    min-width: 0;
+    gap: 12px;
+  }
+  .header-left > div { min-width: 0; }
+  h1 {
+    font-size: 1.25rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .subtitle { font-size: .78rem; }
+
+  /* Bouton "Nouvelle prospection / Nouveau client" */
+  .view-header > .btn-primary {
+    flex: 1 1 100%;
+    justify-content: center;
+    padding: 12px 18px;
+  }
+
+  /* Fiche : Retour / Supprimer restent sur une même ligne */
+  .view-header > .btn-back,
+  .view-header > .btn-danger { flex: 0 0 auto; }
+  .view-header > .btn-danger { margin-left: auto; }
+
+  /* ── Formulaires ── */
+  .form-row, .fiche-row { flex-direction: column; gap: 14px; }
+  .form-group.small, .fiche-group.small { flex: 1 1 auto; }
+  .form-card { padding: 20px 16px; }
+  .form-actions { flex-direction: column-reverse; gap: 10px; }
+  .form-actions button { width: 100%; justify-content: center; }
+
+  /* 16px minimum = évite le zoom automatique d'iOS sur les champs */
+  .form-group input, .form-group textarea, .form-group select,
+  .fiche-group input, .fiche-group textarea,
+  .note-input-zone textarea, .reseau-item input { font-size: 16px; }
+
+  /* ── Compteurs de statuts : grille 2 colonnes ── */
+  .status-bar { gap: 8px; margin-bottom: 20px; }
+  .status-counter {
+    flex: 1 1 calc(50% - 4px);
+    min-width: 0;
+    padding: 12px 14px;
+  }
+  .counter-num { font-size: 1.5rem; }
+
+  /* ── Cartes ── */
+  .cards-grid { grid-template-columns: 1fr; gap: 12px; }
+  .card-top { padding: 14px; }
+  .card-bottom { padding: 12px 14px; }
+
+  /* ── Calls ── */
+  .call-row { flex-direction: column; align-items: flex-start; gap: 6px; }
+  .call-row-right { align-items: flex-start; }
+  .call-row-note { text-align: left; }
+
+  /* ── Stats clôturées ── */
+  .stats-cloture-panel { flex-direction: column; padding: 16px; }
+  .stat-block {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+  }
+  .stat-block:first-child { padding-top: 0; }
+  .stat-block:last-child { border-bottom: none; padding-bottom: 0; }
+
+  /* ── Fiche ── */
+  .fiche-topbar { padding: 16px; gap: 14px; }
+  .fiche-topbar-row { flex-direction: column; align-items: stretch; gap: 14px; }
+  .fiche-nom { font-size: 1.15rem; word-break: break-word; }
+  .fiche-status-wrap { align-items: flex-start; }
+  .status-select { font-size: 16px; }
+  .progress-track { gap: 4px; }
+  .progress-step-label { font-size: .55rem; }
+
+  .accordion-header { padding: 14px 16px; }
+  .accordion-body { padding: 0 16px; }
+  .accordion.open .accordion-body { padding: 0 16px 16px; }
+
+  .btn-add-note { align-self: stretch; justify-content: center; }
+  .call-history-item { flex-direction: column; gap: 4px; }
+
+  /* Zones tactiles plus confortables */
+  .btn-action-icon { width: 40px; height: 40px; }
+  .btn-reseau-del { width: 36px; height: 36px; }
+
+  /* ── Modales / toast / drawer ── */
+  .dialog-box { padding: 20px 18px; width: 92%; }
+  .dialog-actions { flex-direction: column-reverse; }
+  .dialog-actions button { width: 100%; justify-content: center; }
+  .drawer { width: min(280px, 85vw); }
+  .toast { left: 14px; right: 14px; bottom: 14px; }
+  .maquette-modal-close { top: 8px; right: 8px; }
+}
+
+/* Petits écrans (≤ 480px) */
+@media (max-width: 480px) {
+  .view { padding: 14px 12px 40px; }
+  .status-counter { padding: 10px 12px; }
+  .counter-label { font-size: .72rem; }
+  .progress-step-label { font-size: .5rem; }
+  .btn-primary, .btn-secondary, .btn-danger { font-size: .85rem; }
 }
